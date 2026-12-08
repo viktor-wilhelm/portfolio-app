@@ -16,5 +16,22 @@
     "SMTP_PORT": "465",
     "MAIL_FROM": "noreply@portfolio.wilhelm-global.com",
     "MAIL_TO": "hello@portfolio.wilhelm-global.com"
+  },
+  // Staging Worker (portfolio-staging.<account>.workers.dev), deployed by CI
+  // before production. vars + ratelimits are not inherited by environments.
+  "env": {
+    "staging": {
+      "name": "portfolio-staging",
+      "workers_dev": true,
+      "ratelimits": [
+        { "name": "RATE_LIMITER", "namespace_id": "1002", "simple": { "limit": 3, "period": 60 } }
+      ],
+      "vars": {
+        "SMTP_HOST": "smtp.purelymail.com",
+        "SMTP_PORT": "465",
+        "MAIL_FROM": "noreply@portfolio.wilhelm-global.com",
+        "MAIL_TO": "hello@portfolio.wilhelm-global.com"
+      }
+    }
   }
 }

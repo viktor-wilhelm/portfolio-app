@@ -1,0 +1,108 @@
+name: CI / Deploy
+
+# PRs into main: checks only.
+# Push to main: checks -> staging Worker -> smoke test -> production -> smoke test.
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  NODE_VERSION: "22"
+  PRODUCTION_URL: https://portfolio.wilhelm-global.com
+
+jobs:
+  check:
+    name: Checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+
+      - name: No console.log in committed code
+        run: |
+          if grep -rn "console\.log" js worker.js; then
+            echo "::error::Remove console.log before merging"; exit 1
+          fi
+
+      - name: JS files max 400 LOC
+        run: |
+          fail=0
+          for f in js/*.js worker.js; do
+            n=$(grep -c "" "$f")
+            if [ "$n" -gt 400 ]; then echo "::error file=$f::$n lines (max 400)"; fail=1; fi
+          done
+          exit $fail
+
+      - name: Validate Worker build (production + staging)
+        run: |
+          npx wrangler deploy --dry-run --env="" --outdir "$RUNNER_TEMP/dist-prod"
+          npx wrangler deploy --dry-run --env staging --outdir "$RUNNER_TEMP/dist-staging"
+
+  deploy-staging:
+    name: Deploy staging
+    needs: check
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    environment:
+      name: staging
+      url: ${{ steps.deploy.outputs.url }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+
+      - name: Deploy to staging Worker
+        id: deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          npx wrangler deploy --env staging | tee "$RUNNER_TEMP/deploy.log"
+          url=$(grep -oE 'https://[^ ]+\.workers\.dev' "$RUNNER_TEMP/deploy.log" | head -1)
+          if [ -z "$url" ]; then echo "::error::No workers.dev URL in wrangler output"; exit 1; fi
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+
+      - name: Smoke test staging
+        run: .github/scripts/smoke-test.sh "${{ steps.deploy.outputs.url }}"
+
+  deploy-production:
+    name: Deploy production
+    needs: deploy-staging
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: ${{ env.PRODUCTION_URL }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+
+      - name: Deploy to production Worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx wrangler deploy --env=""
+
+      - name: Smoke test production
+        run: .github/scripts/smoke-test.sh "$PRODUCTION_URL"

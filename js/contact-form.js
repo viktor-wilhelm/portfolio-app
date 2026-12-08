@@ -22,6 +22,21 @@ window.onTurnstileSuccess = (token) => { turnstileToken = token; };
 window.onTurnstileExpired = () => { turnstileToken = ""; };
 window.onTurnstileError = () => { turnstileToken = ""; };
 
+const TURNSTILE_SRC = "https://challenges.cloudflare.com/turnstile/v0/api.js";
+
+/**
+ * Loads the Turnstile script on the first interaction with the form, so
+ * Cloudflare's code only runs for visitors who actually use it. Once loaded,
+ * the script renders the .cf-turnstile widget from its data attributes.
+ */
+function handleLoadTurnstile() {
+  if (document.querySelector(`script[src="${TURNSTILE_SRC}"]`)) return;
+  const script = document.createElement("script");
+  script.src = TURNSTILE_SRC;
+  script.async = true;
+  document.head.appendChild(script);
+}
+
 /**
  * Returns the current language from localStorage.
  * @returns {string} Language code ('de' or 'en').
@@ -246,7 +261,10 @@ submitWrap.addEventListener("keydown", (event) => {
 messageInput.addEventListener("input", syncMessageSizer);
 new MutationObserver(syncMessageSizer).observe(messageInput, { attributeFilter: ["placeholder"] });
 
-document.getElementById("contact-form").addEventListener("submit", handleFormSubmit);
+const contactForm = document.getElementById("contact-form");
+contactForm.addEventListener("submit", handleFormSubmit);
+/* pointerdown too: Safari does not focus checkboxes/buttons on click */
+["focusin", "pointerdown"].forEach((type) => contactForm.addEventListener(type, handleLoadTurnstile, { once: true }));
 
 syncMessageSizer();
 updateSubmitButton();

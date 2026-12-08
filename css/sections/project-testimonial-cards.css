@@ -126,6 +126,10 @@
   border-radius: 1.3rem;
   overflow: hidden;
   transition: filter 0.3s ease;
+  /* Keeps the card on its own compositor layer before hover. Without it,
+     Chrome re-rasters the rotated card when the drop-shadow filter kicks in
+     and drops the white name/role (seen at ~1100px, 100% zoom). */
+  will-change: filter;
 }
 
 .testimonial-wrap:nth-child(1) .testimonial-card {

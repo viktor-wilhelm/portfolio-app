@@ -24,12 +24,16 @@ window.onTurnstileError = () => { turnstileToken = ""; };
 
 const TURNSTILE_SRC = "https://challenges.cloudflare.com/turnstile/v0/api.js";
 
+/* Turnstile only accepts the production hostname; locally the form is sent without a token. */
+const IS_LOCAL_DEV = ["localhost", "127.0.0.1"].includes(location.hostname);
+
 /**
  * Loads the Turnstile script on the first interaction with the form, so
  * Cloudflare's code only runs for visitors who actually use it. Once loaded,
  * the script renders the .cf-turnstile widget from its data attributes.
  */
 function handleLoadTurnstile() {
+  if (IS_LOCAL_DEV) return;
   if (document.querySelector(`script[src="${TURNSTILE_SRC}"]`)) return;
   const script = document.createElement("script");
   script.src = TURNSTILE_SRC;
@@ -205,8 +209,7 @@ async function handleFormSubmit(event) {
   updateSubmitButton();
   if (!nameValid || !emailValid || !msgValid || !privacyValid) return;
   const t = translations[getCurrentLang()];
-  const isLocalDev = ["localhost", "127.0.0.1"].includes(location.hostname);
-  if (!turnstileToken && !isLocalDev) {
+  if (!turnstileToken && !IS_LOCAL_DEV) {
     feedback.textContent = t.errorBotPending;
     feedback.className = "form__feedback form__feedback--error";
     return;
@@ -228,7 +231,7 @@ async function handleFormSubmit(event) {
     if (!response.ok || data?.success !== true) throw new Error();
     showFormSuccess(event.target, t, data.autoreply === true);
   } catch {
-    if (isLocalDev) { showFormSuccess(event.target, t); return; }
+    if (IS_LOCAL_DEV) { showFormSuccess(event.target, t); return; }
     feedback.textContent = errorText;
     feedback.className = "form__feedback form__feedback--error";
   } finally {

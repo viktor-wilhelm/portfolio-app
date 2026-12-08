@@ -16,7 +16,12 @@ matches_repo() {
   [ "$served" = "$(sha256sum "$file" | cut -d' ' -f1)" ]
 }
 
-curl -fsS -o /dev/null "$BASE_URL/" || { echo "::error::$BASE_URL/ is not reachable"; exit 1; }
+# A fresh workers.dev hostname can answer 404 for a few seconds after deploy
+for ((i = 1; i <= ATTEMPTS; i++)); do
+  curl -fsS -o /dev/null "$BASE_URL/" && break
+  [ "$i" -eq "$ATTEMPTS" ] && { echo "::error::$BASE_URL/ is not reachable"; exit 1; }
+  sleep 10
+done
 
 for file in "${FILES[@]}"; do
   for ((i = 1; i <= ATTEMPTS; i++)); do

@@ -56,34 +56,44 @@ function splitTitleLetters() {
 }
 
 /**
- * Measures a letter span's rendered width in both its normal and hover state.
- * @param {HTMLSpanElement} span - The letter span to measure.
- * @returns {{wNormal: number, wHover: number}} The measured widths in pixels.
+ * Switches a letter span between its normal layout and a measuring layout in
+ * which the hover variant (not the normal one) determines the span's width.
+ * @param {HTMLSpanElement} span - The letter span.
+ * @param {boolean} measureHover - true for the hover measuring layout.
  */
-function measureWidths(span) {
-  const normal = span.querySelector(".hero__title-letter__normal");
-  const hover = span.querySelector(".hero__title-letter__hover");
-  const wNormal = span.getBoundingClientRect().width;
-  normal.style.position = "absolute";
-  hover.style.position = "static";
-  const wHover = span.getBoundingClientRect().width;
-  normal.style.position = "";
-  hover.style.position = "";
-  return { wNormal, wHover };
+function setHoverMeasure(span, measureHover) {
+  span.querySelector(".hero__title-letter__normal").style.position = measureHover ? "absolute" : "";
+  span.querySelector(".hero__title-letter__hover").style.position = measureHover ? "static" : "";
+}
+
+/**
+ * Measures every letter's normal and hover width in batched passes (all
+ * reads, one style switch, all reads), so the browser lays out the title
+ * twice in total instead of twice per letter.
+ * @param {HTMLSpanElement[]} spans - The letter spans to measure.
+ * @returns {{wNormal: number, wHover: number}[]} Widths in pixels, by index.
+ */
+function measureAllWidths(spans) {
+  const normal = spans.map((span) => span.getBoundingClientRect().width);
+  spans.forEach((span) => setHoverMeasure(span, true));
+  const hover = spans.map((span) => span.getBoundingClientRect().width);
+  spans.forEach((span) => setHoverMeasure(span, false));
+  return spans.map((_, i) => ({ wNormal: normal[i], wHover: hover[i] }));
 }
 
 /**
  * Measures and stores each letter span's normal/hover widths and its
- * initial center position, used later for hover-zone detection.
+ * center position, used for hover-zone detection. Writes and reads are
+ * batched so each pass costs one layout.
  */
 function initLetterWidths() {
-  document.querySelectorAll(".hero__title-letter").forEach((span) => {
-    const { wNormal, wHover } = measureWidths(span);
-    span.dataset.wNormal = wNormal;
-    span.dataset.wHover = wHover;
-    span.style.width = wNormal + "px";
+  const spans = Array.from(document.querySelectorAll(".hero__title-letter"));
+  measureAllWidths(spans).forEach(({ wNormal, wHover }, i) => {
+    spans[i].dataset.wNormal = wNormal;
+    spans[i].dataset.wHover = wHover;
+    spans[i].style.width = wNormal + "px";
   });
-  document.querySelectorAll(".hero__title-letter").forEach((span) => {
+  spans.forEach((span) => {
     const rect = span.getBoundingClientRect();
     span.dataset.initCenterX = rect.left + rect.width / 2;
     span.dataset.initHalfW = rect.width / 2;
@@ -185,17 +195,16 @@ function recalcLetterWidths() {
   document.querySelectorAll(".hero__title-letter").forEach((span) => {
     span.style.width = "";
   });
-  void document.querySelector(".hero__title")?.offsetWidth;
-  document.querySelectorAll(".hero__title-letter").forEach((span) => {
-    const { wNormal, wHover } = measureWidths(span);
-    span.dataset.wNormal = wNormal;
-    span.dataset.wHover = wHover;
-    span.style.width = wNormal + "px";
-  });
-  document.querySelectorAll(".hero__title-letter").forEach((span) => {
-    const rect = span.getBoundingClientRect();
-    span.dataset.initCenterX = rect.left + rect.width / 2;
-    span.dataset.initHalfW = rect.width / 2;
+  initLetterWidths();
+}
+
+/**
+ * Clears all active letters and the bottom row's hover class.
+ */
+function resetTitleHover() {
+  document.querySelectorAll(".hero__title-top, .hero__title-bottom").forEach((row) => {
+    clearRowActive(row);
+    row.classList.remove("hero__title-bottom--r-hover");
   });
 }
 
@@ -207,13 +216,12 @@ function setupResizeRecalc() {
   const titleEl = document.querySelector(".hero__title");
   if (!titleEl) return;
   let rafId = null;
+  let isInitialCall = true;
   new ResizeObserver(() => {
+    if (isInitialCall) { isInitialCall = false; return; } // widths were just measured
     if (rafId) return;
     rafId = requestAnimationFrame(() => {
-      document.querySelectorAll(".hero__title-top, .hero__title-bottom").forEach((row) => {
-        clearRowActive(row);
-        row.classList.remove("hero__title-bottom--r-hover");
-      });
+      resetTitleHover();
       recalcLetterWidths();
       rafId = null;
     });
@@ -233,16 +241,22 @@ function initSocialFlash() {
   });
 }
 
+/**
+ * Runs a callback once web fonts are ready, without touching document.fonts
+ * during page setup: reading it forces a full style/layout pass, so it waits
+ * until the first frame has rendered.
+ * @param {Function} callback - Called after fonts are ready.
+ */
+function whenFontsReady(callback) {
+  requestAnimationFrame(() => setTimeout(() => document.fonts.ready.then(callback)));
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   splitTitleLetters();
   initSocialFlash();
   initTitleHover();
-  document.fonts.ready.then(() => {
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        initLetterWidths();
-        setupResizeRecalc();
-      });
-    });
+  whenFontsReady(() => {
+    initLetterWidths();
+    setupResizeRecalc();
   });
 });

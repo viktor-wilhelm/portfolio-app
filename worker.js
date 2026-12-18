@@ -1,7 +1,9 @@
 import { WorkerMailer } from "worker-mailer";
 
 const JSON_HEADERS = { "Content-Type": "application/json; charset=utf-8" };
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+// No whitespace/control chars and no , ; : < > ( ) [ ] \ " so the address cannot add recipients or break headers.
+const EMAIL_RE = /^[^\s\u0000-\u001f\u007f@.,;:<>()[\]\\"]+(\.[^\s\u0000-\u001f\u007f@.,;:<>()[\]\\"]+)*@[^\s\u0000-\u001f\u007f@.,;:<>()[\]\\"]+(\.[^\s\u0000-\u001f\u007f@.,;:<>()[\]\\"]+)+$/;
+const LOCAL_HOSTS = ["localhost", "127.0.0.1"];
 const LANGS = ["de", "en"];
 const DEFAULT_LANG = "de";
 const TURNSTILE_URL = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
@@ -39,13 +41,15 @@ const cleanName = (s) => s.replace(/[\u0000-\u001f\u007f<>"]/g, " ").replace(/\s
 const normalizeLang = (lang) => (LANGS.includes(lang) ? lang : DEFAULT_LANG);
 
 /**
- * Verifies the Turnstile token. Skipped (with a warning) while TURNSTILE_SECRET
- * is not configured, so the form keeps working until the widget is set up.
+ * Verifies the Turnstile token server-side and checks that it was issued for
+ * this hostname. Fails closed when TURNSTILE_SECRET is missing; only local
+ * `wrangler dev` (localhost) skips the check, matching the frontend.
  */
-async function verifyTurnstile(token, ip, env) {
+async function verifyTurnstile(token, ip, hostname, env) {
+  if (LOCAL_HOSTS.includes(hostname)) return true;
   if (!env.TURNSTILE_SECRET) {
-    console.warn("TURNSTILE_SECRET not set: bot check skipped");
-    return true;
+    console.error("TURNSTILE_SECRET not set: request rejected");
+    return false;
   }
   if (!token) return false;
   const body = new FormData();
@@ -53,8 +57,8 @@ async function verifyTurnstile(token, ip, env) {
   body.append("response", token);
   if (ip) body.append("remoteip", ip);
   try {
-    const res = await fetch(TURNSTILE_URL, { method: "POST", body });
-    return (await res.json()).success === true;
+    const result = await (await fetch(TURNSTILE_URL, { method: "POST", body })).json();
+    return result.success === true && result.hostname === hostname;
   } catch (err) {
     console.error("Turnstile verification failed:", err?.message);
     return false;
@@ -124,7 +128,7 @@ async function handleContact(request, env) {
     return reply({ success: false, error: "Invalid input data" }, 400);
   }
 
-  if (!(await verifyTurnstile(data?.["cf-turnstile-response"], ip, env))) {
+  if (!(await verifyTurnstile(data?.["cf-turnstile-response"], ip, new URL(request.url).hostname, env))) {
     return reply({ success: false, error: "Bot check failed" }, 403);
   }
 

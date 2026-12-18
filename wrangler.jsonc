@@ -27,8 +27,7 @@
       "name": "portfolio-staging",
       // Keeps the custom domain attached on every deploy.
       "routes": [{ "pattern": "portfolio-staging.wilhelm-global.com", "custom_domain": true }],
-      // Fallback while the custom domain is being verified; set to false afterwards.
-      "workers_dev": true,
+      "workers_dev": false,
       "ratelimits": [
         { "name": "RATE_LIMITER", "namespace_id": "1002", "simple": { "limit": 3, "period": 60 } }
       ],

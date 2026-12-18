@@ -98,7 +98,7 @@ function isLongEnough(value) {
  * @returns {boolean}
  */
 function isEmailFormatValid(value) {
-  return /^[^\s@.]+(\.[^\s@.]+)*@[^\s@.]+(\.[^\s@.]+)+$/.test(value.trim());
+  return /^[^\s\u0000-\u001f\u007f@.,;:<>()[\]\\"]+(\.[^\s\u0000-\u001f\u007f@.,;:<>()[\]\\"]+)*@[^\s\u0000-\u001f\u007f@.,;:<>()[\]\\"]+(\.[^\s\u0000-\u001f\u007f@.,;:<>()[\]\\"]+)+$/.test(value.trim());
 }
 
 /**

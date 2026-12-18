@@ -133,7 +133,7 @@ python3 -m http.server 8000
 
 Open in browser: `http://localhost:5500` (Live Server) or `http://localhost:8000` (Python server).
 
-> **Contact form protection:** `/api/contact` is rate-limited (3 requests/minute per IP) and checks a Cloudflare Turnstile token. Turnstile is enabled once the Worker secret `TURNSTILE_SECRET` is set. Visitors get a confirmation email in German or English (the active site language).
+> **Contact form protection:** `/api/contact` is rate-limited (3 requests/minute per IP) and checks a Cloudflare Turnstile token. The Worker secret `TURNSTILE_SECRET` is required: without it the form is rejected (except on localhost), and the token must match the request hostname. Visitors get a confirmation email in German or English (the active site language).
 
 > Note: the contact form posts to `/api/contact`, handled by the Worker (`npx wrangler dev`). Static servers like Live Server will show the form's local-dev success fallback instead.
 
@@ -181,4 +181,4 @@ Further documentation is located in [`docs/manual/`](docs/manual/).
 
 **Viktor Wilhelm** — Frontend Developer
 
-[Portfolio](https://viktor-wilhelm.de) · [GitHub](https://github.com/viktor-wilhelm) · [LinkedIn](https://www.linkedin.com/in/viktor-wilhelm/) · [Email](mailto:hello@viktor-wilhelm.de)
+[Portfolio](https://viktor-wilhelm.de) · [GitHub](https://github.com/viktor-wilhelm) · [LinkedIn](https://www.linkedin.com/in/viktor-wilhelm/) · [Email](mailto:hello@portfolio.wilhelm-global.com)

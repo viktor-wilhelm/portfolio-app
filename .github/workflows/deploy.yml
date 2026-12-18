@@ -2,6 +2,8 @@ name: CI / Deploy
 
 # PRs into main: checks only.
 # Push to main: checks -> staging Worker -> smoke test -> production -> smoke test.
+# Manual run (workflow_dispatch) on any other branch: checks -> staging only.
+# Production deploys only from refs/heads/main.
 
 on:
   pull_request:
@@ -86,6 +88,7 @@ jobs:
   deploy-production:
     name: Deploy production
     needs: deploy-staging
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     environment:
       name: production

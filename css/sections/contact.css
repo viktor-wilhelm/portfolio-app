@@ -165,6 +165,14 @@
   resize: none;
 }
 
+/* The textarea grows with its content via .form__field-sizer, so it never
+   needs an inner scrollbar. With overflow:auto a sub-pixel or transient
+   overflow showed the default white scrollbar, which then narrowed the text
+   and kept the field overflowing. */
+.form__group textarea {
+  overflow-y: hidden;
+}
+
 /* The contact section's background is a textured image, not a flat color, so
    a solid inset box-shadow (the usual autofill-background-override trick)
    would itself show up as a visible rectangle. Using a transparent inset
@@ -242,6 +250,14 @@
   pointer-events: none;
   white-space: pre-wrap;
   word-break: break-word;
+  /* Same box as the textarea (its 1px underline), so the mirror is never
+     shorter than the textarea's content. */
+  border-bottom: 1px solid transparent;
+}
+
+/* A trailing line break only creates a line box when something follows it. */
+.form__field-sizer::after {
+  content: "\200b";
 }
 
 .form__group:hover input:not(.form__checkbox),

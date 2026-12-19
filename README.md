@@ -9,7 +9,6 @@ A professional, bilingual (DE/EN) developer portfolio built as a single-page app
 [![Git](https://img.shields.io/badge/Git-F05032?style=flat&logo=git&logoColor=white)](https://git-scm.com/)
 [![No Framework](https://img.shields.io/badge/Framework-None-333333?style=flat)](#tech-stack)
 
-<!-- **[Live Demo (Ctrl + Click → new tab)](https://viktor-wilhelm.de)** -->
 **[Live Demo (Ctrl + Click → new tab)](https://portfolio.wilhelm-global.com/)**
 
 ---
@@ -181,4 +180,4 @@ Further documentation is located in [`docs/manual/`](docs/manual/).
 
 **Viktor Wilhelm** — Frontend Developer
 
-[Portfolio](https://viktor-wilhelm.de) · [GitHub](https://github.com/viktor-wilhelm) · [LinkedIn](https://www.linkedin.com/in/viktor-wilhelm/) · [Email](mailto:hello@portfolio.wilhelm-global.com)
+[Portfolio](https://portfolio.wilhelm-global.com) · [GitHub](https://github.com/viktor-wilhelm) · [LinkedIn](https://www.linkedin.com/in/viktor-wilhelm/) · [Email](mailto:hello@portfolio.wilhelm-global.com)

@@ -170,6 +170,24 @@ git merge feature/section-name
 
 ---
 
+## Deployment
+
+The site runs on Cloudflare Workers and is deployed by **Cloudflare Workers Builds**, which is connected to this GitHub repository. GitHub only stores the code; no GitHub Actions run.
+
+| Branch | Worker | Deploy command | URL |
+| --- | --- | --- | --- |
+| `main` | `portfolio` | `npx wrangler deploy` | https://portfolio.wilhelm-global.com |
+| any other branch | `portfolio-staging` | `npx wrangler deploy --env staging` | https://portfolio-staging.wilhelm-global.com |
+
+Before each deployment Cloudflare runs `npm run check` (no `console.log` in `js/` and `worker.js`, JS files max. 400 lines); a failing check stops the deployment. Run it locally before pushing:
+
+```bash
+npm run check
+npm run smoke -- https://portfolio-staging.wilhelm-global.com   # optional: compare a deployed site with the local files
+```
+
+---
+
 ## Documentation
 
 Further documentation is located in [`docs/manual/`](docs/manual/).

@@ -13,6 +13,10 @@
     "url": "https://portfolio.wilhelm-global.com"
   },
   "type": "module",
+  "scripts": {
+    "check": "bash .github/scripts/check.sh",
+    "smoke": "bash .github/scripts/smoke-test.sh"
+  },
   "dependencies": {
     "worker-mailer": "^1.3.0"
   },

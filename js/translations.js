@@ -40,8 +40,8 @@ const translations = {
       "Task-Management-Anwendung inspiriert von der Kanban-Methodik. Organisiere Aufgaben per Drag-and-Drop, weise Nutzer und Kategorien zu und behalte Projekte strukturiert im Überblick.",
     projectElPolloLocoDescription:
       "Jump-and-Run-Spiel auf Basis objektorientierter Programmierung. Hilf Pepe dabei, Münzen und Tabasco-Salsa zu sammeln und gegen das verrückte Huhn zu kämpfen.",
-    projectPokedexDescription:
-      "Interaktive Pokédex-Webanwendung mit Live-Suche und Autocomplete für alle Pokémon. Modernes Glasmorphismus-Design, vollständig responsive und mit Fokus auf Performance sowie Barrierefreiheit umgesetzt.",
+    projectMemoryDescription:
+      "Responsives Memory-Spiel für zwei Personen mit interaktiver Spiellogik, vier visuellen Themes und drei Spielfeldgrößen. Entwickelt mit TypeScript, SCSS und Vite.",
     projectDetailsCta: "Projektdetails",
     testimonialWaldemarQuote: "Mit Viktor zu arbeiten ist eine großartige Erfahrung. Er bringt Struktur, Zuverlässigkeit und positive Energie ins Team. Seine technischen Fähigkeiten und seine Hilfsbereitschaft machen unsere Zusammenarbeit reibungslos und produktiv. Ich würde jederzeit wieder mit ihm arbeiten.",
     testimonialWaldemarRole: "Frontend-Entwickler",
@@ -90,9 +90,9 @@ const translations = {
     detailElPolloLocoImpl:
       "Entwickelt wurde ein browserbasiertes 2D-Spiel mit objektorientiertem JavaScript. Schwerpunkte waren Spiellogik, Animationen, Kollisionserkennung sowie die Steuerung von Charakteren und Gegnern.",
     detailElPolloLocoDuration: "4 Wochen",
-    detailPokedexImpl:
-      "Umgesetzt wurde eine interaktive Pokédex-Anwendung mit Vanilla JavaScript und PokéAPI. Der Fokus lag auf Live-Suche, Autocomplete, responsivem Design und einer modularen Code-Struktur.",
-    detailPokedexDuration: "1 Woche",
+    detailMemoryImpl:
+      "Umgesetzt wurde ein Memory-Spiel mit TypeScript im Strict-Modus, ohne UI-Framework. Schwerpunkte waren die Spiellogik mit Spielerwechsel und Punktestand, Karten-Animationen, vier eigenständige Themes mit SCSS und ein responsives Layout.",
+    detailMemoryDuration: "3 Wochen",
     legalBackLink: "Zurück",
     legalHeroTitle: "Impressum",
     legalImprintHeading: "Impressum",
@@ -156,8 +156,8 @@ const translations = {
       "Task management application inspired by the Kanban methodology. Organize tasks with drag-and-drop functionality, assign users and categories, and keep projects structured and efficient.",
     projectElPolloLocoDescription:
       "Jump, run and throw game based on object-oriented approach. Help Pepe to find coins and tabasco salsa to fight against the crazy hen.",
-    projectPokedexDescription:
-      "Interactive Pokédex web app with live search and autocomplete for every Pokémon. Built with a modern glassmorphism design, fully responsive and focused on performance and accessibility.",
+    projectMemoryDescription:
+      "A responsive two-player memory game with interactive game logic, four visual themes and three board sizes. Built with TypeScript, SCSS and Vite.",
     projectDetailsCta: "Project details",
     testimonialWaldemarQuote: "Working with Viktor is a great experience. He brings structure, reliability and a positive energy to the team. His technical skills and willingness to help others make our collaboration smooth and productive. I would work with him again without hesitation.",
     testimonialWaldemarRole: "Frontend Developer",
@@ -206,9 +206,9 @@ const translations = {
     detailElPolloLocoImpl:
       "A browser-based 2D game was developed using object-oriented JavaScript. Key areas included game logic, animations, collision detection, and the control of characters and enemies.",
     detailElPolloLocoDuration: "4 weeks",
-    detailPokedexImpl:
-      "An interactive Pokédex application was built with Vanilla JavaScript and the PokéAPI. The focus was on live search, autocomplete, responsive design, and a modular code structure.",
-    detailPokedexDuration: "1 week",
+    detailMemoryImpl:
+      "A memory game was built with TypeScript in strict mode, without a UI framework. Key areas were the game logic with turns and scoring, card animations, four distinct themes with SCSS, and a responsive layout.",
+    detailMemoryDuration: "3 weeks",
     legalBackLink: "Back",
     legalHeroTitle: "Legal notice",
     legalImprintHeading: "Imprint",

@@ -293,6 +293,16 @@ html.detail-preload .detail__container {
   gap: 0.35rem;
 }
 
+.detail__tech-icon {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.detail__tech-icon--scss {
+  width: 32px; /* the Sass wordmark is wider than tall */
+}
+
 .detail__tech-icon--angular {
   width: 24px;
   height: 27px;
@@ -649,6 +659,23 @@ html.detail-preload .detail__container {
      around 320px — shrink smoothly instead of letting it break. */
   .detail__title {
     font-size: clamp(2.906rem, 5vw + 1.906rem, 3rem);
+  }
+}
+
+/* ── Narrow phones (≤ 385px): keep back link and prev/next on one row ── */
+
+/* The German labels ("Zurück", "Nächstes Projekt") overlap at the regular
+   size, so type and icon spacing shrink slightly. */
+@media (max-width: 385px) {
+  .detail__back,
+  .detail__next-btn,
+  .detail__prev-btn {
+    font-size: 1rem;
+    gap: 0.25rem;
+  }
+
+  .detail__next {
+    gap: 0.25rem;
   }
 }
 

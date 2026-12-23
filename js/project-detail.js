@@ -1,7 +1,7 @@
 const PROJECT_TITLES = {
   join: "Join",
   "el-pollo-loco": "El Pollo Loco",
-  pokedex: "Pokédex",
+  memory: "Memory",
 };
 
 /**
@@ -43,9 +43,9 @@ const PROJECTS = {
     sticker: "assets/img/07_Projects/Sticker.png",
     github: "https://github.com/viktor-wilhelm/join",
     live: "https://join.wilhelm-global.com/",
-    tech: ["CSS", "HTML", "Firebase", "JavaScript"],
+    tech: [{ id: "javascript" }, { id: "html" }, { id: "css" }, { id: "firebase" }],
     next: "el-pollo-loco",
-    prev: "pokedex",
+    prev: "memory",
   },
   "el-pollo-loco": {
     title: "El Pollo Loco",
@@ -57,21 +57,21 @@ const PROJECTS = {
     sticker: "assets/img/07_Projects/badge-viktor.svg",
     github: "https://github.com/viktor-wilhelm/loco-app",
     live: "https://el-pollo-loco.wilhelm-global.com/",
-    tech: ["JavaScript", "HTML", "CSS"],
-    next: "pokedex",
+    tech: [{ id: "javascript" }, { id: "html" }, { id: "css" }],
+    next: "memory",
     prev: "join",
   },
-  pokedex: {
-    title: "Pokédex",
-    descKey: "projectPokedexDescription",
-    implKey: "detailPokedexImpl",
-    durationKey: "detailPokedexDuration",
-    image: "assets/img/07_Projects/pokedex_screenshot.png",
-    imageAlt: "Pokédex – Pokémon Search App",
+  memory: {
+    title: "Memory",
+    descKey: "projectMemoryDescription",
+    implKey: "detailMemoryImpl",
+    durationKey: "detailMemoryDuration",
+    image: "assets/img/07_Projects/memory_screenshot.png",
+    imageAlt: "Memory – Card Matching Game",
     sticker: "assets/img/07_Projects/badge-viktor.svg",
-    github: "https://github.com/viktor-wilhelm/Pokedex",
-    live: "https://pokedex.wilhelm-global.com/",
-    tech: ["JavaScript", "HTML", "CSS", "REST API"],
+    github: "https://github.com/viktor-wilhelm/memory",
+    live: "https://memory.wilhelm-global.com/",
+    tech: [{ id: "typescript" }, { id: "html" }, { id: "scss" }, { id: "vite" }],
     next: "join",
     prev: "el-pollo-loco",
   },
@@ -96,20 +96,33 @@ function getProjectData() {
 function syncProjectClass(project) {
   const detail = document.querySelector(".detail");
   if (!detail) return;
-  detail.classList.remove("detail--project-join", "detail--project-el-pollo-loco", "detail--project-pokedex");
+  detail.classList.remove("detail--project-join", "detail--project-el-pollo-loco", "detail--project-memory");
   detail.classList.add(`detail--project-${project.key}`);
 }
 
+const TECH_ICONS = {
+  angular: { label: "Angular", file: "Property 1=Angular.png" },
+  typescript: { label: "TypeScript", file: "Property 1=Ts.png" },
+  scss: { label: "SCSS", file: "Property 1=Sass.svg" },
+  html: { label: "HTML", file: "Property 1=HTML.png" },
+  vite: { label: "Vite", file: "Property 1=Vite.svg" },
+  css: { label: "CSS", file: "Property 1=CSS.png" },
+  javascript: { label: "JavaScript", file: "Property 1=Js.png" },
+  firebase: { label: "Firebase", file: "Property 1=Firebase.svg" },
+};
+
 /**
- * Renders a single tech-stack tag's markup, handling string tags and
- * defaulting to the Angular icon otherwise.
+ * Renders a single tech-stack tag's markup: plain text for string tags,
+ * icon plus label for objects (Angular if the id is unknown).
  * @param {string|{id: string}} tag - A plain tag label, or an object with
- *   an id identifying a special icon tag.
+ *   an id from TECH_ICONS.
  * @returns {string} HTML markup for the tech tag.
  */
 function renderTechTag(tag) {
   if (typeof tag === "string") return `<span class="detail__tech-tag">${tag}</span>`;
-  return `<span class="detail__tech-tag detail__tech-tag--icon"><img src="assets/img/06_skills-set/Property 1=Angular.png" alt="" aria-hidden="true" class="detail__tech-icon detail__tech-icon--angular" /> Angular</span>`;
+  const id = TECH_ICONS[tag.id] ? tag.id : "angular";
+  const { label, file } = TECH_ICONS[id];
+  return `<span class="detail__tech-tag detail__tech-tag--icon"><img src="assets/img/06_skills-set/${file}" alt="" aria-hidden="true" class="detail__tech-icon detail__tech-icon--${id}" /> ${label}</span>`;
 }
 
 /**

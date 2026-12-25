@@ -634,7 +634,7 @@
               <div class="form__group">
                 <label for="name" data-i18n="formNameQuestion">What's your name?</label>
                 <div class="form__field">
-                  <input type="text" id="name" name="name" autocomplete="name" data-i18n-placeholder="formNamePlaceholder" placeholder="Dein Name" required aria-describedby="name-error" />
+                  <input type="text" id="name" name="name" maxlength="200" autocomplete="name" data-i18n-placeholder="formNamePlaceholder" placeholder="Dein Name" required aria-describedby="name-error" />
                   <span class="form__error form__error--overlay" id="name-error" aria-live="polite"></span>
                 </div>
               </div>
@@ -642,7 +642,7 @@
               <div class="form__group">
                 <label for="email" data-i18n="formEmailQuestion">What's your email?</label>
                 <div class="form__field">
-                  <input type="email" id="email" name="email" autocomplete="email" data-i18n-placeholder="formEmailPlaceholder" placeholder="deine@email.de" spellcheck="false" required aria-describedby="email-error" />
+                  <input type="email" id="email" name="email" maxlength="320" autocomplete="email" data-i18n-placeholder="formEmailPlaceholder" placeholder="deine@email.de" spellcheck="false" required aria-describedby="email-error" />
                   <span class="form__error form__error--overlay" id="email-error" aria-live="polite"></span>
                 </div>
               </div>
@@ -650,10 +650,16 @@
               <div class="form__group">
                 <label for="message" data-i18n="formMessageQuestion">How can I help you?</label>
                 <div class="form__field">
-                  <textarea id="message" name="message" rows="1" data-i18n-placeholder="formMessagePlaceholder" placeholder="Hallo Viktor, ich interessiere mich für…" required aria-describedby="message-error"></textarea>
+                  <textarea id="message" name="message" maxlength="4000" rows="1" data-i18n-placeholder="formMessagePlaceholder" placeholder="Hallo Viktor, ich interessiere mich für…" required aria-describedby="message-error"></textarea>
                   <span class="form__field-sizer" id="messageSizer" aria-hidden="true"></span>
                   <span class="form__error form__error--overlay" id="message-error" aria-live="polite"></span>
                 </div>
+              </div>
+
+              <!-- Honeypot: invisible to people, bots tend to fill it in -->
+              <div class="form__trap" aria-hidden="true">
+                <label for="hp_check">Leave this field empty</label>
+                <input type="text" id="hp_check" name="hp_check" tabindex="-1" autocomplete="off" />
               </div>
 
               <div class="form__group form__group--checkbox">

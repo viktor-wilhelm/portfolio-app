@@ -1,0 +1,18 @@
+// Manual local testing only. No real mail is sent; all values below are dummies.
+{
+  "name": "portfolio-local",
+  "main": "../worker.js",
+  "compatibility_date": "2026-10-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "alias": { "worker-mailer": "./smtp-stub-local.js" },
+  "assets": { "directory": "..", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
+  "ratelimits": [{ "name": "RATE_LIMITER", "namespace_id": "9001", "simple": { "limit": 3, "period": 60 } }],
+  "durable_objects": { "bindings": [{ "name": "CONTACT_LIMITER", "class_name": "ContactLimiter" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["ContactLimiter"] }],
+  "vars": {
+    "MAIL_FROM": "from@example.com",
+    "MAIL_TO": "owner@example.com",
+    "IP_HASH_SECRET": "local-dummy-hash-secret",
+    "TURNSTILE_SECRET": "local-dummy-turnstile-secret"
+  }
+}

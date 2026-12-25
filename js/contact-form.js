@@ -181,10 +181,9 @@ let successFeedbackTimeoutId = null;
  * Resets the form to its success state.
  * @param {HTMLFormElement} form
  * @param {object} t
- * @param {boolean} [confirmed] Whether the visitor's confirmation email was sent.
  */
-function showFormSuccess(form, t, confirmed = false) {
-  feedback.textContent = confirmed ? `${t.successMessage} ${t.successConfirmation}` : t.successMessage;
+function showFormSuccess(form, t) {
+  feedback.textContent = t.successMessage;
   feedback.className = "form__feedback form__feedback--success";
   form.reset();
   [nameInput, emailInput, messageInput].forEach(clearInputError);
@@ -194,6 +193,23 @@ function showFormSuccess(form, t, confirmed = false) {
   successFeedbackTimeoutId = setTimeout(() => {
     feedback.classList.add("form__feedback--hidden");
   }, 4000);
+}
+
+let isSending = false;
+
+/**
+ * Ignores further submits while one is still running, so one click sends one mail.
+ * @param {SubmitEvent} event
+ */
+async function handleSubmitOnce(event) {
+  event.preventDefault();
+  if (isSending) return;
+  isSending = true;
+  try {
+    await handleFormSubmit(event);
+  } finally {
+    isSending = false;
+  }
 }
 
 /**
@@ -229,9 +245,8 @@ async function handleFormSubmit(event) {
     if (response.status === 429) errorText = t.errorRateLimit;
     if (response.status === 403) errorText = t.errorBotCheck;
     if (!response.ok || data?.success !== true) throw new Error();
-    showFormSuccess(event.target, t, data.autoreply === true);
+    showFormSuccess(event.target, t);
   } catch {
-    if (IS_LOCAL_DEV) { showFormSuccess(event.target, t); return; }
     feedback.textContent = errorText;
     feedback.className = "form__feedback form__feedback--error";
   } finally {
@@ -265,7 +280,7 @@ messageInput.addEventListener("input", syncMessageSizer);
 new MutationObserver(syncMessageSizer).observe(messageInput, { attributeFilter: ["placeholder"] });
 
 const contactForm = document.getElementById("contact-form");
-contactForm.addEventListener("submit", handleFormSubmit);
+contactForm.addEventListener("submit", handleSubmitOnce);
 /* pointerdown too: Safari does not focus checkboxes/buttons on click */
 ["focusin", "pointerdown"].forEach((type) => contactForm.addEventListener(type, handleLoadTurnstile, { once: true }));
 

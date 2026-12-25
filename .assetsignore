@@ -7,6 +7,8 @@
 node_modules
 docs
 worker.js
+src
+test
 wrangler.jsonc
 package.json
 package-lock.json

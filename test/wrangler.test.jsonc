@@ -1,0 +1,17 @@
+// Bundled by the automated tests only. No real mail is sent; all values below are dummies.
+{
+  "name": "portfolio-test",
+  "main": "../worker.js",
+  "compatibility_date": "2026-10-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "alias": { "worker-mailer": "./smtp-stub.js" },
+  "assets": { "directory": "..", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
+  "durable_objects": { "bindings": [{ "name": "CONTACT_LIMITER", "class_name": "ContactLimiter" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["ContactLimiter"] }],
+  "vars": {
+    "MAIL_FROM": "from@example.com",
+    "MAIL_TO": "owner@example.com",
+    "IP_HASH_SECRET": "local-dummy-hash-secret",
+    "TURNSTILE_SECRET": "local-dummy-turnstile-secret"
+  }
+}

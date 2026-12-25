@@ -14,6 +14,12 @@
   "ratelimits": [
     { "name": "RATE_LIMITER", "namespace_id": "1001", "simple": { "limit": 3, "period": 60 } }
   ],
+  // Send limits per IP and in total (src/contact-limiter.js). SQLite backend: free plan compatible.
+  // Needs the secret IP_HASH_SECRET, different per environment.
+  "durable_objects": {
+    "bindings": [{ "name": "CONTACT_LIMITER", "class_name": "ContactLimiter" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["ContactLimiter"] }],
   "vars": {
     "SMTP_HOST": "smtp.purelymail.com",
     "SMTP_PORT": "465",
@@ -21,7 +27,7 @@
     "MAIL_TO": "hello@portfolio.wilhelm-global.com"
   },
   // Staging Worker, served at https://portfolio-staging.wilhelm-global.com and
-  // deployed by CI before production. vars + ratelimits are not inherited by environments.
+  // deployed by CI before production. vars, ratelimits and durable_objects are not inherited by environments.
   "env": {
     "staging": {
       "name": "portfolio-staging",
@@ -31,6 +37,9 @@
       "ratelimits": [
         { "name": "RATE_LIMITER", "namespace_id": "1002", "simple": { "limit": 3, "period": 60 } }
       ],
+      "durable_objects": {
+        "bindings": [{ "name": "CONTACT_LIMITER", "class_name": "ContactLimiter" }]
+      },
       "vars": {
         "SMTP_HOST": "smtp.purelymail.com",
         "SMTP_PORT": "465",

@@ -6,12 +6,12 @@ set -uo pipefail
 MAX_LINES=400
 fail=0
 
-if grep -rn "console\.log" js worker.js; then
+if grep -rn "console\.log" js worker.js src; then
   echo "error: remove console.log before deploying"
   fail=1
 fi
 
-for file in js/*.js worker.js; do
+for file in js/*.js worker.js src/*.js; do
   lines=$(grep -c "" "$file")
   if [ "$lines" -gt "$MAX_LINES" ]; then
     echo "error: $file has $lines lines (max $MAX_LINES)"

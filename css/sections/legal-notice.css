@@ -361,3 +361,10 @@ html[lang="de"] [data-lang-en] { display: none; }
 .legal-content .footer__nav-item:hover .footer__nav-btn {
   color: var(--color-text-light);
 }
+
+/* Legal texts must be selectable and copyable (overrides base.css). */
+.legal-content__container,
+.legal-content__container * {
+  user-select: text;
+  -webkit-user-select: text;
+}

@@ -122,7 +122,7 @@ function renderTechTag(tag) {
   if (typeof tag === "string") return `<span class="detail__tech-tag">${tag}</span>`;
   const id = TECH_ICONS[tag.id] ? tag.id : "angular";
   const { label, file } = TECH_ICONS[id];
-  return `<span class="detail__tech-tag detail__tech-tag--icon"><img src="assets/img/06_skills-set/${file}" alt="" aria-hidden="true" class="detail__tech-icon detail__tech-icon--${id}" /> ${label}</span>`;
+  return `<span class="detail__tech-tag detail__tech-tag--icon"><img src="assets/img/06_skills-set/${file}" alt="" aria-hidden="true" class="detail__tech-icon detail__tech-icon--${id}" draggable="false" /> ${label}</span>`;
 }
 
 /**

@@ -132,9 +132,19 @@ python3 -m http.server 8000
 
 Open in browser: `http://localhost:5500` (Live Server) or `http://localhost:8000` (Python server).
 
-> **Contact form protection:** `/api/contact` is rate-limited (3 requests/minute per IP) and checks a Cloudflare Turnstile token. The Worker secret `TURNSTILE_SECRET` is required: without it the form is rejected (except on localhost), and the token must match the request hostname. Visitors get a confirmation email in German or English (the active site language).
+> **Contact form protection:** `/api/contact` accepts only same-origin JSON (max. 16 KB, message max. 4000 characters), has a honeypot field and checks a Cloudflare Turnstile token, which must match the request hostname (skipped on localhost). Limits:
+>
+> | Limit | Value |
+> | --- | --- |
+> | Burst filter (Cloudflare rate limiting) | 3 requests / minute per IP |
+> | Per IP (IPv6: per /64 subnet) | 3 / 10 min, 10 / hour, 10 / 24 h |
+> | All visitors | 10 / hour, 30 / 24 h |
+>
+> The per-IP and global limits count send attempts, not delivered mails: a slot is reserved in a SQLite-backed Durable Object before the SMTP send and is not released if sending fails. It stores only the time and an HMAC-SHA256 of the IP (or /64 subnet). Records are deleted 24 h after the attempt; Cloudflare's point-in-time recovery can keep them restorable for up to 30 days. If the limiter is unavailable, no mail is sent. An accepted request triggers at most one mail, to the portfolio owner; there is no confirmation mail to the visitor.
+>
+> Required Worker secrets: `TURNSTILE_SECRET`, `IP_HASH_SECRET` (different per environment), `SMTP_USER`, `SMTP_PASS`.
 
-> Note: the contact form posts to `/api/contact`, handled by the Worker (`npx wrangler dev`). Static servers like Live Server will show the form's local-dev success fallback instead.
+> Note: the contact form posts to `/api/contact`, handled by the Worker (`npx wrangler dev`). On static servers like Live Server, sending the form shows an error.
 
 ---
 

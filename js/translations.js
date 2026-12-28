@@ -115,7 +115,7 @@ const translations = {
     privacyLinksHeading: "Externe Links",
     privacyRightsHeading: "Ihre Rechte als betroffene Person",
     privacySslHeading: "SSL-/TLS-Verschlüsselung",
-    privacyDate: "Datum: 26. Oktober 2026",
+    privacyDate: "Datum: 28. Dezember 2026",
   },
   en: {
     langSwitchToggleLabel: "Switch to German",
@@ -230,6 +230,6 @@ const translations = {
     privacyLinksHeading: "External Links",
     privacyRightsHeading: "Your Rights as a Data Subject",
     privacySslHeading: "SSL/TLS Encryption",
-    privacyDate: "Date: October 26, 2026",
+    privacyDate: "Date: December 28, 2026",
   },
 };

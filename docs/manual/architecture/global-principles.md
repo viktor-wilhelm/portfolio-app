@@ -4,9 +4,9 @@ Alle Entscheidungen und Code-Generierungen müssen diese Prinzipien priorisieren
 
 ## 1. Einfachheit
 
-- Vanilla JavaScript – keine Bibliotheken, keine Frameworks
+- Vanilla JavaScript im Frontend – keine Frameworks
 - Kein Build-Tool, kein Bundler
-- Eine HTML-Datei für alle Inhalte
+- Hauptinhalte in `index.html`; eigene Seiten nur für Projektdetails und Rechtliches
 
 ## 2. Nutzererfahrung zuerst
 
@@ -24,7 +24,7 @@ Alle Entscheidungen und Code-Generierungen müssen diese Prinzipien priorisieren
 
 ## 4. Responsiveness
 
-- Mobile-First: Basis-Styles ohne Media Query, Desktop via `min-width`
+- Neue Styles Mobile-First (`min-width`); bestehendes CSS nutzt auch `max-width`
 - Kein horizontaler Scrollbalken
 - Zwischengrößen sinnvoll gestaltet
 
@@ -37,7 +37,7 @@ Alle Entscheidungen und Code-Generierungen müssen diese Prinzipien priorisieren
 
 ## 6. Git-Disziplin
 
-- Nach jeder Session committen
+- Eigener Branch von `main`, Änderungen über Pull Request
 - Klare englische Commit-Messages
 - Kein `console.log` committen
 - `.gitignore` gepflegt halten

@@ -1,55 +1,37 @@
 # Git Befehle – Portfolio-Website
 
+## Ablauf
+
+```bash
+git switch main && git pull --ff-only
+git switch -c feature/contact-form
+
+git status
+git add <geänderte Dateien>
+git commit -m "Add contact form onBlur validation"
+git push -u origin feature/contact-form   # Deployment auf Staging
+# Pull Request öffnen, Staging prüfen, Merge → Deployment auf Production
+```
+
+Es gibt keinen `dev`-Branch: Jeder Branch startet von `main`.
+
 ## Alltägliche Befehle
 
 ```bash
-# Status anzeigen
+# Status und Branches anzeigen
 git status
-
-# Alle Änderungen stagen
-git add .
+git branch -a
 
 # Einzelne Datei stagen
 git add js/contact-form.js
-
-# Commit erstellen
-git commit -m "Add contact form onBlur validation"
-
-# Auf GitHub pushen
-git push origin dev
 ```
 
-## Branch-Verwaltung
+## Nach dem Merge aufräumen
 
 ```bash
-# Aktuellen Branch anzeigen
-git branch
-
-# Neuen Branch erstellen und wechseln
-git checkout -b feature/contact-form
-
-# Branch wechseln
-git checkout dev
-
-# Branch in dev mergen
-git checkout dev
-git merge feature/contact-form
-
-# Branch löschen (nach Merge)
+git switch main && git pull --ff-only
 git branch -d feature/contact-form
-```
-
-## Dev → Main mergen (vor Abgabe)
-
-```bash
-# Sicherstellen dass dev aktuell ist
-git checkout dev
-git pull origin dev
-
-# Nach main wechseln und mergen
-git checkout main
-git merge dev
-git push origin main
+git push origin --delete feature/contact-form
 ```
 
 ## Logs & Historie
@@ -68,14 +50,14 @@ git show <commit-hash>
 ## Rückgängig machen
 
 ```bash
-# Unstaged Änderungen einer Datei rückgängig
-git checkout -- <datei>
+# Unstaged Änderungen einer Datei rückgängig (VORSICHT!)
+git restore <datei>
 
 # Letzten Commit rückgängig (Änderungen behalten)
 git reset HEAD~1
 
 # Alle unstaged Änderungen verwerfen (VORSICHT!)
-git checkout -- .
+git restore .
 ```
 
 ## Beispiel Commit-Messages (Portfolio)
@@ -87,6 +69,6 @@ git commit -m "Add contact form with onBlur validation"
 git commit -m "Fix image distortion in about section"
 git commit -m "Add projects section with live and GitHub links"
 git commit -m "Add impressum and privacy policy to footer"
-git commit -m "Compress project preview images below 500KB"
+git commit -m "Compress project preview images"
 git commit -m "Fix webkit autofill background color"
 ```

@@ -1,35 +1,38 @@
 # UI Patterns – Portfolio-Website
 
+Gekürzte Muster aus `index.html` und `header.js`.
+
 ## Kontaktformular
 
 ```html
 <form id="contact-form" class="contact__form" novalidate>
   <div class="form__group">
-    <label for="name" data-i18n="formName">Name</label>
-    <input type="text" id="name" name="name" autocomplete="name" />
-    <span class="form__error" id="name-error" aria-live="polite"></span>
+    <label for="name" data-i18n="formNameQuestion">What's your name?</label>
+    <div class="form__field">
+      <input type="text" id="name" name="name" maxlength="200" autocomplete="name" required aria-describedby="name-error" />
+      <span class="form__error form__error--overlay" id="name-error" aria-live="polite"></span>
+    </div>
   </div>
+  <!-- E-Mail und Nachricht nach demselben Muster -->
 
-  <div class="form__group">
-    <label for="email" data-i18n="formEmail">E-Mail</label>
-    <input type="email" id="email" name="email" autocomplete="email" />
-    <span class="form__error" id="email-error" aria-live="polite"></span>
-  </div>
-
-  <div class="form__group">
-    <label for="message" data-i18n="formMessage">Nachricht</label>
-    <textarea id="message" name="message" rows="5"></textarea>
-    <span class="form__error" id="message-error" aria-live="polite"></span>
+  <!-- Honeypot: für Menschen unsichtbar -->
+  <div class="form__trap" aria-hidden="true">
+    <input type="text" id="hp_check" name="hp_check" tabindex="-1" autocomplete="off" />
   </div>
 
   <div class="form__group form__group--checkbox">
-    <input type="checkbox" id="privacy" name="privacy" />
-    <label for="privacy" data-i18n="formPrivacy">Ich habe die Datenschutzerklärung gelesen.</label>
+    <input type="checkbox" id="privacy" name="privacy" class="form__checkbox" required />
+    <label for="privacy">… <a href="privacy-policy.html" data-i18n="formPrivacyLink">privacy policy</a> …</label>
+    <span class="form__error" id="privacy-error" aria-live="polite"></span>
   </div>
 
-  <button type="submit" class="contact__submit" disabled data-i18n="formSubmit">Nachricht senden</button>
+  <div class="cf-turnstile" data-sitekey="…"></div>
 
-  <div class="form__feedback" id="form-feedback" aria-live="polite"></div>
+  <span class="form__submit-wrap" id="submitWrap" role="button" aria-disabled="true">
+    <button type="submit" class="form__submit" disabled data-i18n="formSubmit">Send</button>
+  </span>
+
+  <div class="form__feedback" id="form-feedback" role="status" aria-live="polite"></div>
 </form>
 ```
 
@@ -37,43 +40,36 @@
 
 ```html
 <article class="project-card">
-  <img src="assets/img/project-preview.jpg" alt="Projektname" class="project-card__img" />
-  <div class="project-card__body">
-    <h3 class="project-card__title" data-i18n="project1Title">Projektname</h3>
-    <p class="project-card__desc" data-i18n="project1Desc">Kurzbeschreibung des Projekts</p>
-    <div class="project-card__links">
-      <a href="https://projekt.example.com" target="_blank" rel="noopener">Live</a>
-      <a href="https://github.com/user/repo" target="_blank" rel="noopener">GitHub</a>
-    </div>
-  </div>
+  <a href="project-detail.html?project=el-pollo-loco" class="project-card__image-wrapper" draggable="false">
+    <img src="assets/img/07-projects/el-pollo-loco.png" alt="El Pollo Loco" class="project-card__image" draggable="false" />
+  </a>
+  <h3 class="project-card__title">El Pollo Loco</h3>
+  <p class="project-card__description" data-i18n="projectElPolloLocoDescription">…</p>
 </article>
 ```
+
+Live- und GitHub-Link stehen auf der Detailseite.
 
 ## Footer mit Links
 
 ```html
-<footer class="footer">
-  <div class="footer__social">
-    <a href="https://linkedin.com/in/user" target="_blank" rel="noopener" aria-label="LinkedIn">
-      <!-- SVG icon -->
-    </a>
-    <a href="https://github.com/user" target="_blank" rel="noopener" aria-label="GitHub">
-      <!-- SVG icon -->
-    </a>
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <p class="site-footer__copyright">© Viktor Wilhelm</p>
+    <nav class="footer__nav" aria-label="Footer navigation">
+      <a href="legal-notice.html" class="footer__nav-link--legal" data-i18n="footerImprint">Impressum</a>
+      <a href="https://github.com/viktor-wilhelm" class="footer__nav-btn" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav>
   </div>
-  <nav class="footer__legal">
-    <a href="#impressum" data-i18n="footerImprint">Impressum</a>
-    <a href="#datenschutz" data-i18n="footerPrivacy">Datenschutz</a>
-  </nav>
 </footer>
 ```
 
 ## Sprachumschalter
 
 ```html
-<div class="lang-switch">
-  <button class="lang-switch__btn lang-switch__btn--active" data-lang="de">DE</button>
-  <span class="lang-switch__divider">|</span>
+<div class="lang-switch lang-switch--de" aria-label="Sprache wechseln">
   <button class="lang-switch__btn" data-lang="en">EN</button>
+  <button class="lang-switch__toggle" aria-label="Zu Englisch wechseln"><span class="lang-switch__knob"></span></button>
+  <button class="lang-switch__btn lang-switch__btn--de lang-switch__btn--active" data-lang="de">DE</button>
 </div>
 ```

@@ -2,80 +2,85 @@
 
 ## System Overview
 
-Die Portfolio-Website ist eine **One-Page Application (OPA)** mit einem rein statischen Frontend.
-Alle Inhalte befinden sich in einer einzigen `index.html` – Navigation scrollt zu Anker-Sektionen.
+Statisches Frontend ohne Framework und Build-Schritt, ausgeliefert von einem Cloudflare Worker.
+Die Hauptseite `index.html` ist eine **One-Page-Seite** mit Anker-Navigation; Projektdetails, Impressum und Datenschutz sind eigene HTML-Seiten.
 
 ## Schichtenarchitektur
 
 ```
 ┌─────────────────────────────────────┐
 │   Präsentationsschicht              │
-│   - index.html (Sektionen)          │
-│   - style.css / css/ (Styles)       │
+│   - HTML-Seiten, css/               │
 └─────────────────────────────────────┘
               ↓
 ┌─────────────────────────────────────┐
-│   Logikschicht (JS)                 │
-│   - language.js (DE/EN Toggle)      │
-│   - contact-form.js (Validierung)   │
-│   - translations.js (i18n Objekte)  │
+│   Logikschicht (js/)                │
+│   - translations.js, language.js    │
+│   - header.js, contact-form.js, …   │
 └─────────────────────────────────────┘
               ↓
 ┌─────────────────────────────────────┐
-│   Persistenzschicht                 │
-│   - localStorage (Spracheinstellung)│
-│   - EmailJS / Backend (Formular)    │
+│   Backend und Speicher              │
+│   - localStorage (Sprache)          │
+│   - worker.js + src/ (/api/contact) │
+│   - Durable Object (Sendelimits)    │
+│   - SMTP (E-Mail-Versand)           │
 └─────────────────────────────────────┘
 ```
 
-## Seitenstruktur
+## Seitenstruktur (`index.html`)
 
 ```
-<header>           Navigation + Sprachumschalter (DE | EN)
-<section#hero>     Fullscreen-Hero (height: 100vh)
-<section#about>    Über mich – Foto, Bio, Skills
-<section#projects> Projektübersicht – Karten mit Links
-<section#contact>  Kontaktformular
-<footer>           Social Links, Impressum, Datenschutz
+<div#site-header>      Header, wird von header.js erzeugt (Navigation, DE | EN)
+<section#hero>         Hero
+<section#about>        Über mich
+<section#skills>       Skills
+<section#projects>     Projektkarten
+<section.testimonials> Feedback von Kollegen
+<section#contact>      Kontaktformular und Footer
 ```
 
 ## Dateistruktur
 
 ```
 portfolio-app/
-├── index.html              # One-Page (alle Sektionen, Sprachumschalter)
-├── style.css               # Haupt-Stylesheet
-├── script.js               # Initialisierung, Sprachlogik, Formularvalidierung
-├── assets/
-│   ├── img/                # Profilbild, Projektvorschauen (max. 500 KB)
+├── index.html              # Hauptseite (alle Sektionen)
+├── project-detail.html     # Projektdetails (?project=…)
+├── legal-notice.html       # Impressum
+├── privacy-policy.html     # Datenschutz
+├── manifest.webmanifest    # Web-App-Manifest
+├── worker.js               # Backend des Kontaktformulars (Cloudflare Worker)
+├── src/                    # Worker-Module: Validierung, Limits, Turnstile, Mail
+├── test/                   # Automatische Tests, lokale Konfiguration, Mail-Stubs
+├── wrangler.jsonc          # Worker-Konfiguration (Production und Staging)
+├── _headers                # Security-Header
+├── .github/scripts/        # Prüfung vor dem Deployment, Smoke-Test
+├── assets/                 # Namen in lowercase-kebab-case
 │   ├── fonts/              # Lokal eingebundene Schriftarten
-│   └── icons/              # SVG-Icons (Favicon, Social)
-├── js/
-│   ├── language.js         # DE/EN Toggle, localStorage
-│   ├── contact-form.js     # Validierung (onBlur), Versand
-│   └── translations.js     # Übersetzungs-Objekte { de: {}, en: {} }
-└── css/
-    ├── variables.css       # CSS Custom Properties
-    ├── components/         # Navbar, Cards, Buttons, Footer
-    └── sections/           # hero.css, about.css, projects.css, contact.css
+│   └── img/                # Bilder und SVGs, App-Icons in img/icons/
+├── css/
+│   ├── variables.css       # CSS Custom Properties
+│   ├── base.css, fonts.css
+│   ├── components/         # navbar, footer, buttons, toast
+│   ├── sections/           # hero, about, skills, projects, contact, …
+│   └── vendor/             # AOS-Stylesheet
+└── js/                     # Ein Skript pro Funktion (ohne ES-Module)
 ```
 
 ## i18n-Konzept
 
-- Alle übersetzbaren Elemente bekommen `data-i18n="key"`
+- Alle übersetzbaren Elemente bekommen `data-i18n="key"` (auch `-placeholder`, `-src`, `-alt`, `-aria-label`)
 - `translations.js` enthält `{ de: { key: 'Text' }, en: { key: 'Text' } }`
-- `language.js` liest die Schlüssel und schreibt `textContent`
+- `language.js` wendet die Übersetzungen an und setzt `lang` auf `<html>`
 - `localStorage.setItem('lang', 'de'|'en')` speichert die Auswahl
+- Impressum und Datenschutz haben lange Texte doppelt im HTML (`data-lang-de` / `data-lang-en`)
 
-## Input-System
+## Kontaktformular
 
-- `Keyboard`-Klasse speichert Zustand aller relevanten Tasten (LEFT, RIGHT, UP, SPACE, D)
-- `keydown`/`keyup` Events in `script.js`
-- Touch-Events von mobilen Buttons setzen dieselben Keyboard-Properties
+`contact-form.js` sendet JSON an `/api/contact`. Der Worker prüft Herkunft, Größe, Honeypot, Eingaben, Turnstile und Sendelimits und schickt höchstens eine E-Mail an den Inhaber. Details und Limits: [README](../../../README.md).
 
 ## Kern-Prinzipien
 
 - **Keine Business-Logik in HTML**
-- **Kein CSS in JavaScript** (außer Canvas-Operationen)
-- **Kein `location.reload()` für Neustart** – stattdessen Objekte neu initialisieren
-- **Alle Intervals stoppen** bevor neue gestartet werden (Neustart, Game Over)
+- **Keine Inline-Styles oder Inline-Skripte** (Content Security Policy)
+- **Kein `location.reload()`** nach Formularversand – Zustand selbst zurücksetzen

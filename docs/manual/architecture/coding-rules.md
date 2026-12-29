@@ -35,7 +35,7 @@ inputEl.addEventListener("blur", () => validateField(inputEl));
 
 ## CSS Regeln
 
-### Mobile-First (PFLICHT)
+### Mobile-First (für neue Styles)
 
 ```css
 /* Basis: Mobile-Styles ohne Media Query */
@@ -49,24 +49,9 @@ inputEl.addEventListener("blur", () => validateField(inputEl));
     padding: 4rem;
   }
 }
-
-@media (max-width: 900px) and (orientation: landscape) {
-  .touch-controls {
-    display: flex;
-  }
-}
-
-/* Hochformat-Warnung */
-.turn-device-overlay {
-  display: none;
-}
-
-@media (orientation: portrait) and (max-width: 900px) {
-  .turn-device-overlay {
-    display: flex;
-  }
-}
 ```
+
+Bestehende Sektionen enthalten auch `max-width`-Queries.
 
 ### Breakpoints
 
@@ -77,5 +62,5 @@ inputEl.addEventListener("blur", () => validateField(inputEl));
 ### Sonstiges
 
 - Alle interaktiven Elemente: `cursor: pointer`
-- Kein sichtbarer Scrollbalken: `overflow: hidden` auf `html, body`
+- Scrollbalken ausgeblendet (`scrollbar-width: none`), Scrollen bleibt möglich
 - Schriftart lokal einbinden

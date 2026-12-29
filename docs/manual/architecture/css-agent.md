@@ -8,10 +8,10 @@ Du bist der **CSS-Spezialist** für die Portfolio-Website.
 
 ## Deine Expertise
 
-- Mobile-First Responsive Design
+- Responsive Design (neue Styles Mobile-First)
 - BEM-Methode (Block\_\_Element--Modifier)
 - CSS Custom Properties
-- Hero-Sektion (100vh)
+- Hero-Sektion (volle Bildschirmhöhe)
 - Validierungsmeldungen ohne Layoutverschiebung
 - Webkit-Autofill-Fix
 
@@ -19,84 +19,50 @@ Du bist der **CSS-Spezialist** für die Portfolio-Website.
 
 ```css
 .hero {
-  height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
 }
 ```
 
 ## Bilder nie verzerren
 
 ```css
-.about__photo {
-  width: 300px;
-  height: 300px;
-  object-fit: cover; /* niemals weglassen! */
-  border-radius: 50%;
+.image {
+  object-fit: cover; /* oder contain – niemals weglassen! */
 }
 ```
 
 ## Validierungsmeldungen ohne Layoutverschiebung
 
+Die Meldungen der Textfelder liegen im Feld selbst (`.form__error--overlay`, gleiche Grid-Zelle wie das Eingabefeld).
+Unter der Checkbox ist der Platz reserviert:
+
 ```css
-/* Platz reservieren – sichtbar nur wenn Fehler */
 .form__error {
+  display: block;
   min-height: 1.25rem;
-  font-size: 0.8rem;
-  color: var(--color-error);
+  font-size: var(--font-size-sm);
 }
 ```
 
 ## Webkit-Autofill Fix
 
 ```css
-input:-webkit-autofill {
-  -webkit-box-shadow: 0 0 0 1000px var(--color-bg) inset;
-  -webkit-text-fill-color: var(--color-text);
+.form__group input:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px transparent inset;
+  -webkit-text-fill-color: var(--color-text-light);
+  transition: background-color 600000s ease-in-out 0s;
 }
 ```
 
-## Mobile-First Breakpoints
+## Breakpoints
 
-```css
-/* Basis: Mobile */
-.nav {
-  flex-direction: column;
-}
+- `480px`, `768px`, `900px`; einzelne Sektionen haben zusätzliche Anpassungen
 
-/* Tablet+ */
-@media (min-width: 768px) {
-  .nav {
-    flex-direction: row;
-  }
-}
+## Textauswahl
 
-/* Desktop */
-@media (min-width: 1200px) {
-  .projects__grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-```
+`base.css` schaltet die Textauswahl global ab; lesbare Texte aktivieren sie mit `user-select: text`.
 
-## Senden-Button deaktiviert
+## Senden-Button
 
-```css
-.contact__submit:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-```
-
-```css
-.turn-device-overlay {
-  display: none;
-}
-
-@media (orientation: portrait) and (max-width: 900px) {
-  .turn-device-overlay {
-    display: flex;
-  }
-}
-```
+Der Button `.form__submit` bleibt `disabled`, bis das Formular gültig ist.

@@ -35,7 +35,7 @@ function validateForm() {
 function validateTextField(input) {
   const errorEl = getErrorElement(input);
   if (!input.value.trim()) {
-    errorEl.textContent = translations[currentLang].fieldRequired;
+    errorEl.textContent = translations[getCurrentLang()].fieldRequired;
     return false;
   }
   errorEl.textContent = "";
@@ -50,17 +50,17 @@ function validateTextField(input) {
 errorEl.textContent = "Dieses Feld ist erforderlich";
 
 // Richtig: Über translations.js
-errorEl.textContent = translations[currentLang].fieldRequired;
+errorEl.textContent = translations[getCurrentLang()].fieldRequired;
 ```
 
 ## Checkliste
 
 - [ ] Alle Funktionen ≤ 14 Zeilen
 - [ ] Keine `console.log`-Ausgaben
-- [ ] Keine hardcodierten Texte (immer `translations.js`)
+- [ ] Keine hardcodierten Texte (`translations.js`); Ausnahme: Pflichtfeld-Meldungen laut Figma
 - [ ] Validierung nur `onBlur`
 - [ ] Kein auskommentierter Code
 - [ ] Keine unbenutzten Variablen/Methoden
 - [ ] JSDoc bei allen public Methoden
 - [ ] Max. 400 LOC pro Datei
-- [ ] Alle Intervals werden gestoppt
+- [ ] `npm run check` und `npm test` erfolgreich

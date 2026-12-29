@@ -91,7 +91,7 @@ html.detail-preload .detail__container {
    different, non-stretched composition this change doesn't touch. */
 @media (min-width: 901px) {
   .detail {
-    background-image: url("../../assets/img/01_Background/Design Size Relation@3x/Note-book-paper.png");
+    background-image: url("../../assets/img/01-background/design-size-relation-3x/note-book-paper.png");
     background-repeat: no-repeat;
     background-size: 100% 100%;
     background-position: top left;

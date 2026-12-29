@@ -33,7 +33,7 @@ const translations = {
       "Ich arbeite gerne mit modernen Frontend-Technologien und entwickle responsive sowie interaktive Benutzeroberflächen. Neugierig und lernbereit erweitere ich kontinuierlich meine Kenntnisse und passe mich neuen Tools und Technologien an.",
     projectsLabel: "MEINE PROJEKTE",
     projectsHeading: "Projekte",
-    featuredStickerSrc: "assets/img/07_Projects/Sticker-de-v1.svg",
+    featuredStickerSrc: "assets/img/07-projects/sticker-de-v1.svg",
     projectsDescription:
       "Ich entwickle responsive und benutzerfreundliche Webanwendungen mit Fokus auf sauberen Code, wartbare Strukturen und intuitive Nutzererlebnisse.\n\nMit jedem Projekt erweitere ich meine Frontend-Kenntnisse und vertiefe mein Wissen über moderne Technologien und bewährte Entwicklungspraktiken.",
     projectJoinDescription:
@@ -52,7 +52,7 @@ const translations = {
     contactLabel: "KONTAKT",
     contactHeading: "Bereit zu­sam­men­zu­ar­bei­ten?",
     contactDesc: "Ich freue mich auf neue Möglichkeiten und spannende Projekte. Ich möchte aktiv zum Teamerfolg beitragen, mich als Frontend-Entwickler weiterentwickeln und dabei großartige Nutzererlebnisse mitgestalten.",
-    badgeViktorOrangeSrc: "assets/img/07_Projects/badge-viktor-orange-de.svg",
+    badgeViktorOrangeSrc: "assets/img/07-projects/badge-viktor-orange-de.svg",
     formNameQuestion: "Wie heißt du?",
     formEmailQuestion: "Deine E-Mail-Adresse?",
     formMessageQuestion: "Wie kann ich helfen?",
@@ -85,7 +85,7 @@ const translations = {
     detailJoinDuration: "5 Wochen",
     detailLiveCta: "Live-Demo",
     detailNextProject: "Nächstes Projekt",
-    badgeViktorSrc: "assets/img/07_Projects/badge-viktor-de.svg",
+    badgeViktorSrc: "assets/img/07-projects/badge-viktor-de.svg",
     detailElPolloLocoImpl:
       "Entwickelt wurde ein browserbasiertes 2D-Spiel mit objektorientiertem JavaScript. Schwerpunkte waren Spiellogik, Animationen, Kollisionserkennung sowie die Steuerung von Charakteren und Gegnern.",
     detailElPolloLocoDuration: "4 Wochen",
@@ -148,7 +148,7 @@ const translations = {
       "I enjoy working with modern front-end technologies and creating responsive, interactive user experiences. Always curious and motivated to learn, I continuously expand my skills and adapt to new tools and technologies.",
     projectsLabel: "MY CRAFT",
     projectsHeading: "Projects",
-    featuredStickerSrc: "assets/img/07_Projects/Sticker.png",
+    featuredStickerSrc: "assets/img/07-projects/sticker.png",
     projectsDescription:
       "I build responsive and user-friendly web applications with a focus on clean code, maintainable architecture and intuitive user experiences.\n\nEach project helps me strengthen my frontend skills while exploring modern technologies and best practices in web development.",
     projectJoinDescription:
@@ -167,7 +167,7 @@ const translations = {
     contactLabel: "CONTACT ME",
     contactHeading: "Ready to work together?",
     contactDesc: "I'm excited about new opportunities and interesting projects. I'm eager to contribute to a team, continue growing as a frontend developer, and help create great user experiences.",
-    badgeViktorOrangeSrc: "assets/img/07_Projects/badge-viktor-orange.svg",
+    badgeViktorOrangeSrc: "assets/img/07-projects/badge-viktor-orange.svg",
     formNameQuestion: "What's your name?",
     formEmailQuestion: "What's your email?",
     formMessageQuestion: "How can I help you?",
@@ -200,7 +200,7 @@ const translations = {
     detailJoinDuration: "5 weeks",
     detailLiveCta: "Live Test",
     detailNextProject: "Next Project",
-    badgeViktorSrc: "assets/img/07_Projects/badge-viktor.svg",
+    badgeViktorSrc: "assets/img/07-projects/badge-viktor.svg",
     detailElPolloLocoImpl:
       "A browser-based 2D game was developed using object-oriented JavaScript. Key areas included game logic, animations, collision detection, and the control of characters and enemies.",
     detailElPolloLocoDuration: "4 weeks",

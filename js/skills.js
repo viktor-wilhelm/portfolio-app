@@ -1,13 +1,13 @@
 const STICKER_FRAMES = {
   en: [
-    "assets/img/06_skills-set/Property 1=Default.png",
-    "assets/img/06_skills-set/Property 1=Variant3.png",
-    "assets/img/06_skills-set/Property 1=Hover.png",
+    "assets/img/06-skills-set/default.png",
+    "assets/img/06-skills-set/variant3.png",
+    "assets/img/06-skills-set/hover.png",
   ],
   de: [
-    "assets/img/06_skills-set/Property 1=Default-clean.png",
-    "assets/img/06_skills-set/Property 1=Variant3.png",
-    "assets/img/06_skills-set/Property 1=Hover-clean.png",
+    "assets/img/06-skills-set/default-clean.png",
+    "assets/img/06-skills-set/variant3.png",
+    "assets/img/06-skills-set/hover-clean.png",
   ],
 };
 

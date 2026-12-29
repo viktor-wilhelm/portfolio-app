@@ -425,3 +425,16 @@
     white-space: normal;
   }
 }
+
+/* Testimonial texts must be selectable and copyable (overrides base.css).
+   Name and role sit inside a link, where a drag cannot start a selection,
+   so the surrounding card body has to be a valid starting point. */
+.testimonial-card__body,
+.testimonial-card__author,
+.testimonial-card__author-link,
+.testimonial-card__quote,
+.testimonial-card__name,
+.testimonial-card__role {
+  user-select: text;
+  -webkit-user-select: text;
+}

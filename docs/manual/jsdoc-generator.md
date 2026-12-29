@@ -69,7 +69,7 @@ function handleFieldBlur(input) {
   const errorEl = document.getElementById(`${input.id}-error`);
   errorEl.textContent = isFieldValid(input)
     ? ''
-    : translations[currentLang].fieldRequired;
+    : translations[getCurrentLang()].fieldRequired;
   updateSubmitButton();
 }
 ```
@@ -99,7 +99,7 @@ async function handleFormSubmit(event) {
 
 ## Qualitätscheckliste
 
-- [ ] Alle exportierten Funktionen haben JSDoc
+- [ ] Alle Funktionen haben JSDoc
 - [ ] Alle `@param` haben Typ, Name und Beschreibung
 - [ ] Alle `@returns` haben Typ und Beschreibung
 - [ ] Event-Handler dokumentieren den Event-Parameter

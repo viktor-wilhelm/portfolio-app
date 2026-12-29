@@ -42,8 +42,8 @@ function buildLangSwitch() {
  */
 function buildBurger() {
   return `<button class="nav__burger" aria-label="Menü öffnen" aria-expanded="false">
-      <img src="assets/img/00_Hand-drawn lines/00_Header/Menu - Mobile icon/Property 1=Defeult.png" alt="" aria-hidden="true" class="nav__burger-icon nav__burger-icon--default" draggable="false" />
-      <img src="assets/img/00_Hand-drawn lines/00_Header/Menu - Mobile icon/Property 1=Hover.png" alt="" aria-hidden="true" class="nav__burger-icon nav__burger-icon--hover" draggable="false" />
+      <img src="assets/img/00-hand-drawn-lines/00-header/menu-mobile-icon/default.png" alt="" aria-hidden="true" class="nav__burger-icon nav__burger-icon--default" draggable="false" />
+      <img src="assets/img/00-hand-drawn-lines/00-header/menu-mobile-icon/hover.png" alt="" aria-hidden="true" class="nav__burger-icon nav__burger-icon--hover" draggable="false" />
     </button>`;
 }
 
@@ -57,7 +57,7 @@ function buildHeader(base) {
   return `<header class="header${cls}">
     <nav class="nav">
       <a href="${base}#hero" class="nav__logo" draggable="false">
-        <img src="assets/img/04_Hero/vw-logo-vectorized.svg" alt="VW Logo" class="nav__logo-img" draggable="false" />
+        <img src="assets/img/04-hero/vw-logo-vectorized.svg" alt="VW Logo" class="nav__logo-img" draggable="false" />
       </a>
       ${buildNavLinks(base)}
       ${buildLangSwitch()}
@@ -74,11 +74,11 @@ function buildHeader(base) {
 function buildOverlayTop(base) {
   return `<div class="nav__overlay-top">
       <a href="${base}#hero" class="nav__overlay-logo-link" aria-label="Zur Startseite">
-        <img src="assets/img/04_Hero/vw-logo-vectorized.svg" alt="VW Logo" class="nav__overlay-logo-img" draggable="false" />
+        <img src="assets/img/04-hero/vw-logo-vectorized.svg" alt="VW Logo" class="nav__overlay-logo-img" draggable="false" />
       </a>
       <button class="nav__overlay-close" aria-label="Menü schließen">
-        <img src="assets/img/00_Hand-drawn lines/00_Header/Menu - Mobile icon/Property 1=Close.png" alt="" aria-hidden="true" class="nav__overlay-close-icon nav__overlay-close-icon--default" draggable="false" />
-        <img src="assets/img/00_Hand-drawn lines/00_Header/Menu - Mobile icon/Property 1=Close hover.png" alt="" aria-hidden="true" class="nav__overlay-close-icon nav__overlay-close-icon--hover" draggable="false" />
+        <img src="assets/img/00-hand-drawn-lines/00-header/menu-mobile-icon/close.png" alt="" aria-hidden="true" class="nav__overlay-close-icon nav__overlay-close-icon--default" draggable="false" />
+        <img src="assets/img/00-hand-drawn-lines/00-header/menu-mobile-icon/close-hover.png" alt="" aria-hidden="true" class="nav__overlay-close-icon nav__overlay-close-icon--hover" draggable="false" />
       </button>
     </div>`;
 }
@@ -116,13 +116,13 @@ function buildOverlayLang() {
 function buildOverlaySocial() {
   return `<nav class="nav__overlay-social" aria-label="Social Media">
       <a href="https://www.linkedin.com/in/viktor-wilhelm/" class="hero__social-link" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
-        <img src="assets/img/04_Hero/17_Contact linkedin.png" alt="LinkedIn" class="hero__social-icon" draggable="false" />
+        <img src="assets/img/04-hero/17-contact-linkedin.png" alt="LinkedIn" class="hero__social-icon" draggable="false" />
       </a>
       <a href="https://github.com/viktor-wilhelm" class="hero__social-link" aria-label="GitHub" target="_blank" rel="noopener noreferrer">
-        <img src="assets/img/04_Hero/18_Contact gihub.png" alt="GitHub" class="hero__social-icon" draggable="false" />
+        <img src="assets/img/04-hero/18-contact-github.png" alt="GitHub" class="hero__social-icon" draggable="false" />
       </a>
       <a href="mailto:hello@portfolio.wilhelm-global.com" class="hero__social-link" aria-label="E-Mail">
-        <img src="assets/img/04_Hero/19. Button mail.png" alt="E-Mail" class="hero__social-icon" draggable="false" />
+        <img src="assets/img/04-hero/19-button-mail.png" alt="E-Mail" class="hero__social-icon" draggable="false" />
       </a>
     </nav>`;
 }

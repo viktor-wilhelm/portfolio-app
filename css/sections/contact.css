@@ -4,7 +4,7 @@
 
 .contact {
   background-color: var(--color-bg);
-  background-image: url("../../assets/img/01_Background/Design Size Relation@3x/06_Contact.png");
+  background-image: url("../../assets/img/01-background/design-size-relation-3x/06-contact.png");
   background-size: cover;
   background-position: top center;
   background-repeat: no-repeat;
@@ -383,7 +383,7 @@
   right: -3px;
   bottom: -2px;
   left: -3px;
-  background-image: url("../../assets/img/00_Hand-drawn lines/00_Header/Color option 1/Check.png");
+  background-image: url("../../assets/img/00-hand-drawn-lines/00-header/color-option-1/check.png");
   background-size: 85%;
   background-repeat: no-repeat;
   background-position: calc(50% + 1px) calc(50% + 2px);

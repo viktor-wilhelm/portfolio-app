@@ -38,9 +38,9 @@ const PROJECTS = {
     descKey: "projectJoinDescription",
     implKey: "detailJoinImpl",
     durationKey: "detailJoinDuration",
-    image: "assets/img/07_Projects/Property 1=Join.png",
+    image: "assets/img/07-projects/join.png",
     imageAlt: "Join – Task Manager App",
-    sticker: "assets/img/07_Projects/Sticker.png",
+    sticker: "assets/img/07-projects/sticker.png",
     github: "https://github.com/viktor-wilhelm/join",
     live: "https://join.wilhelm-global.com/",
     tech: [{ id: "javascript" }, { id: "html" }, { id: "css" }, { id: "firebase" }],
@@ -52,9 +52,9 @@ const PROJECTS = {
     descKey: "projectElPolloLocoDescription",
     implKey: "detailElPolloLocoImpl",
     durationKey: "detailElPolloLocoDuration",
-    image: "assets/img/07_Projects/Property 1=El Pollo Loco.png",
+    image: "assets/img/07-projects/el-pollo-loco.png",
     imageAlt: "El Pollo Loco – Jump & Run Game",
-    sticker: "assets/img/07_Projects/badge-viktor.svg",
+    sticker: "assets/img/07-projects/badge-viktor.svg",
     github: "https://github.com/viktor-wilhelm/loco-app",
     live: "https://el-pollo-loco.wilhelm-global.com/",
     tech: [{ id: "javascript" }, { id: "html" }, { id: "css" }],
@@ -66,9 +66,9 @@ const PROJECTS = {
     descKey: "projectMemoryDescription",
     implKey: "detailMemoryImpl",
     durationKey: "detailMemoryDuration",
-    image: "assets/img/07_Projects/memory_screenshot.png",
+    image: "assets/img/07-projects/memory-screenshot.png",
     imageAlt: "Memory – Card Matching Game",
-    sticker: "assets/img/07_Projects/badge-viktor.svg",
+    sticker: "assets/img/07-projects/badge-viktor.svg",
     github: "https://github.com/viktor-wilhelm/memory",
     live: "https://memory.wilhelm-global.com/",
     tech: [{ id: "typescript" }, { id: "html" }, { id: "scss" }, { id: "vite" }],
@@ -101,14 +101,14 @@ function syncProjectClass(project) {
 }
 
 const TECH_ICONS = {
-  angular: { label: "Angular", file: "Property 1=Angular.png" },
-  typescript: { label: "TypeScript", file: "Property 1=Ts.png" },
-  scss: { label: "SCSS", file: "Property 1=Sass.svg" },
-  html: { label: "HTML", file: "Property 1=HTML.png" },
-  vite: { label: "Vite", file: "Property 1=Vite.svg" },
-  css: { label: "CSS", file: "Property 1=CSS.png" },
-  javascript: { label: "JavaScript", file: "Property 1=Js.png" },
-  firebase: { label: "Firebase", file: "Property 1=Firebase.svg" },
+  angular: { label: "Angular", file: "angular.png" },
+  typescript: { label: "TypeScript", file: "ts.png" },
+  scss: { label: "SCSS", file: "sass.svg" },
+  html: { label: "HTML", file: "html.png" },
+  vite: { label: "Vite", file: "vite.svg" },
+  css: { label: "CSS", file: "css.png" },
+  javascript: { label: "JavaScript", file: "js.png" },
+  firebase: { label: "Firebase", file: "firebase.svg" },
 };
 
 /**
@@ -122,7 +122,7 @@ function renderTechTag(tag) {
   if (typeof tag === "string") return `<span class="detail__tech-tag">${tag}</span>`;
   const id = TECH_ICONS[tag.id] ? tag.id : "angular";
   const { label, file } = TECH_ICONS[id];
-  return `<span class="detail__tech-tag detail__tech-tag--icon"><img src="assets/img/06_skills-set/${file}" alt="" aria-hidden="true" class="detail__tech-icon detail__tech-icon--${id}" draggable="false" /> ${label}</span>`;
+  return `<span class="detail__tech-tag detail__tech-tag--icon"><img src="assets/img/06-skills-set/${file}" alt="" aria-hidden="true" class="detail__tech-icon detail__tech-icon--${id}" draggable="false" /> ${label}</span>`;
 }
 
 /**
